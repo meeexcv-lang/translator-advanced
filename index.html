@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dictionary App</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #ffffff;
+        font-family: "Georgia", serif; /* Serif стилі үшін */
+        color: #2d2d2d;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .main-container {
+        max-width: 736px;
+        width: 100%;
+      }
+
+      /* Навигация */
+      .nav-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .font-selector {
+        font-weight: bold;
+        cursor: pointer;
+        border-right: 1px solid #e9e9e9;
+        padding-right: 20px;
+      }
+
+      .theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .toggle-bar {
+        width: 40px;
+        height: 20px;
+        background-color: #757575;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      /* Іздеу жолағы */
+      .search-section {
+        position: relative;
+        margin-bottom: 40px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 20px;
+        background-color: #f4f4f4;
+        border: none;
+        border-radius: 16px;
+        font-size: 18px;
+        font-weight: bold;
+        outline: none;
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #a445ed;
+        font-size: 20px;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .search-icon:hover {
+        background-color: rgb(212, 212, 212);
+        padding: 5px 10px;
+        border-radius: 100px;
+        box-sizing: border-box;
+      }
+
+      /* Сөз тақырыбы */
+      .word-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 64px;
+        margin-bottom: 8px;
+      }
+
+      .phonetic {
+        color: #a445ed;
+        font-size: 24px;
+      }
+
+      .play-btn {
+        width: 75px;
+        height: 75px;
+        background-color: #e9d0fa;
+        border: none;
+        border-radius: 50%;
+        color: #a445ed;
+        font-size: 24px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .play-btn:hover {
+        background-color: #a445ed;
+        color: #ffffff;
+      }
+
+      /* Бөлімдер (Noun/Verb) */
+      .part-of-speech {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .part-of-speech span {
+        font-style: italic;
+        font-weight: bold;
+        font-size: 24px;
+      }
+
+      .part-of-speech hr {
+        flex-grow: 1;
+        border: none;
+        border-top: 1px solid #e9e9e9;
+      }
+
+      .meaning-title {
+        color: #757575;
+        font-size: 20px;
+        margin-bottom: 25px;
+      }
+
+      .meaning-list {
+        list-style: none;
+        margin-left: 20px;
+        margin-bottom: 30px;
+      }
+
+      .meaning-list li {
+        position: relative;
+        margin-bottom: 13px;
+        line-height: 24px;
+        padding-left: 20px;
+      }
+
+      .meaning-list li::before {
+        content: "•";
+        color: #a445ed;
+        position: absolute;
+        left: -10px;
+        font-weight: bold;
+      }
+
+      .synonyms {
+        margin-bottom: 40px;
+      }
+
+      .synonyms span:first-child {
+        color: #757575;
+        font-size: 20px;
+        margin-right: 20px;
+      }
+
+      .synonym-word {
+        color: #a445ed;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .example {
+        color: #757575;
+        margin-top: 10px;
+        padding-left: 20px;
+      }
+
+      .footer-divider {
+        border: none;
+        border-top: 1px solid #e9e9e9;
+        margin-bottom: 20px;
+      }
+
+      .source {
+        font-size: 14px;
+        color: #757575;
+      }
+
+      .source a {
+        color: #2d2d2d;
+        margin-left: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <header class="nav-header">
+        <img
+          src="https://raw.githubusercontent.com/fedm-projects/dictionary-web-app/main/public/assets/images/logo.svg"
+          alt="logo"
+        />
+        <div class="nav-right">
+          <span class="font-selector">Serif ▾</span>
+          <div class="theme-toggle">
+            <div class="toggle-bar"></div>
+            <span class="moon-icon">🌙</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="search-section">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search for any word..."
+        />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="word-header">
+        <div class="word-text">
+          <h1 class="word">keyboard</h1>
+          <p class="phonetic">/ˈkiːbɔːd/</p>
+        </div>
+        <button class="play-btn">▶</button>
+      </div>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>noun</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning-list">
+          <li class="meaning">
+            (etc.) A set of keys used to operate a typewriter, computer etc.
+          </li>
+        </ul>
+        <div class="synonyms">
+          <span>Synonyms</span>
+          <span class="synonym-word">electronic keyboard</span>
+        </div>
+      </section>
+
+      <section class="meaning-section">
+        <div class="part-of-speech">
+          <span>verb</span>
+          <hr />
+        </div>
+        <h3 class="meaning-title">Meaning</h3>
+        <ul class="meaning2">
+          <li>To type on a computer keyboard.</li>
+          <p class="example">
+            "Keyboarding is the part of this job I hate the most."
+          </p>
+        </ul>
+      </section>
+
+      <hr class="footer-divider" />
+    </div>
+    <script>
+      let search = document.querySelector(".search-input");
+
+      const btn = document.querySelector(".search-icon");
+      const phonetic = document.querySelector(".phonetic");
+      const meaning = document.querySelector(".meaning");
+      const synonym = document.querySelector(".synonym-word");
+      const meaning2 = document.querySelector(".meaning2");
+      const example = document.querySelector(".example");
+      let word = document.querySelector(".word");
+
+      btn.addEventListener("click", async function () {
+        word.textContent = search.value;
+        const URL = `https://api.dictionaryapi.dev/api/v2/entries/en/${search.value}`;
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        phonetic.textContent = data[0].phonetic;
+        meaning.textContent = data[0].meanings[0].definitions[0].definition;
+        synonym.textContent = data[0].meanings[0].synonyms[0];
+        meaning2.textContent = data[0].meanings[1].definitions[0].definition;
+        example.textContent = data[0].meanings[1].definitions[1].definition;
+        console.log(data);
+      });
+    </script>
+  </body>
+</html>
